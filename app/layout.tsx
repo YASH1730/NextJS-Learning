@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
+
+// add fonts 
+const myFont = Playfair_Display({
+  subsets : ['vietnamese'],
+  display : 'swap'
+})
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,11 +28,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased ${myFont.className}`}
       >
+        {/* <h1>This is the Main Layout Page</h1> */}
         {children}
       </body>
     </html>
